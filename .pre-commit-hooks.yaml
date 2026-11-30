@@ -1,0 +1,8 @@
+- id: tf-sensitive-output-lint
+  name: tf-sensitive-output-lint
+  description: Fail when a Terraform output exports a secret without sensitive = true
+  entry: tf-sensitive-output-lint
+  language: python
+  files: \.tf$
+  pass_filenames: false
+  args: ["--path", ".", "--fail-on", "high"]

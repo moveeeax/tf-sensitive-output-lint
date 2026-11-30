@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+/*.egg-info
+*.egg-info/
+.coverage
+/tf-outputs.sarif
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Fixtures are part of the test suite: never let a glob above drop them.
+!tests/**/*.py
+!examples/**/*.tf
+!examples/**/*.json

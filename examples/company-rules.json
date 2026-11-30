@@ -1,0 +1,7 @@
+{
+  "$comment": "Merged into the built-in table with --rules examples/company-rules.json. One file instead of a fork.",
+  "secret_attributes": {
+    "acme_vault_token": ["token", "renewal_token"],
+    "aws_db_instance": ["password", "master_user_secret"]
+  }
+}

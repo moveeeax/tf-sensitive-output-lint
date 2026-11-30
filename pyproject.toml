@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tf-sensitive-output-lint"
+version = "0.1.0"
+description = "Find Terraform output blocks that export a secret without sensitive = true"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Michael Tarassov", email = "michael@tarassov.me" }]
+keywords = ["terraform", "hcl", "linter", "secrets", "security", "iac", "pre-commit"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.urls]
+Homepage = "https://github.com/moveeeax/tf-sensitive-output-lint"
+Issues = "https://github.com/moveeeax/tf-sensitive-output-lint/issues"
+
+[project.scripts]
+tf-sensitive-output-lint = "tf_sensitive_output_lint.cli:main"
+
+[tool.setuptools]
+packages = ["tf_sensitive_output_lint"]
+
+[tool.setuptools.package-data]
+tf_sensitive_output_lint = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
